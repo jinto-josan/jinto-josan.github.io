@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Jinto Josan",
-  role: "Independent Solution Architect & Systems Engineer",
+  role: "Solution Architect & Systems Engineer",
   location: "Bengaluru / Kerala, India · Available for Remote Contracts",
   linkedin: "https://www.linkedin.com/in/jinto-josan",
   githubPersonal: "https://github.com/jinto-josan",
@@ -49,12 +49,27 @@ export const PRACTICES = [
   },
 ];
 
-export const CREDENTIALS = [
-  { title: "Claude Certified Architect — Professional", issuer: "Anthropic" },
-  { title: "Claude Certified Developer — Foundations", issuer: "Anthropic" },
-  { title: "Databricks Certified Data Engineer Associate", issuer: "Databricks" },
-  { title: "Microsoft Certified: Azure Administrator Associate", issuer: "Microsoft" },
-  { title: "Microsoft Certified: Azure Fundamentals", issuer: "Microsoft" },
+export const CREDENTIALS: Array<{ title: string; issuer: string; url?: string }> = [
+  {
+    title: "Claude Certified Architect — Professional",
+    issuer: "Anthropic",
+    url: "https://www.credly.com/badges/c436fd41-1b7f-449e-ac1e-f7af9a643670/linked_in?t=tpi0e4",
+  },
+  {
+    title: "Claude Certified Developer — Foundations",
+    issuer: "Anthropic",
+    url: "https://www.credly.com/badges/288df559-e9c3-4f34-9493-7af923d7fa53/",
+  },
+  {
+    title: "Databricks Certified Data Engineer Associate",
+    issuer: "Databricks",
+    url: "https://credentials.databricks.com/b6310da1-ba1a-4039-af20-bbcad41a4cff",
+  },
+  {
+    title: "Microsoft Certified: Azure Administrator Associate",
+    issuer: "Microsoft",
+    url: "https://drive.google.com/file/d/14ocxBafDoSQv6HJWtByXKF6J2XzjM1Vv/view",
+  }
 ];
 
 export const ROBOTICS_BENCH = {

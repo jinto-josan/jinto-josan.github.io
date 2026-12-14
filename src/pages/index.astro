@@ -112,12 +112,38 @@ const cleanSlug = (id: string) => id.replace(/\.md$/, "");
       <p class="font-mono text-xs uppercase tracking-wider text-ink-faint dark:text-stone-400 mb-3">
         Verified Architecture, Data & Cloud Credentials
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-y-2.5 gap-x-6 text-sm">
-        {CREDENTIALS.map((cert) => (
-          <div class="flex items-baseline justify-between sm:justify-start gap-2">
-            <span class="text-ink dark:text-stone-200 font-medium">{cert.title}</span>
-          </div>
-        ))}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 text-sm">
+        {CREDENTIALS.map((cert) =>
+          cert.url ? (
+            <a
+              href={cert.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex flex-col justify-between h-full p-3.5 rounded border border-paper-border dark:border-charcoal-border bg-paper dark:bg-charcoal hover:border-forest dark:hover:border-forest-darkText transition-colors"
+            >
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-ink-faint dark:text-stone-400">
+                  {cert.issuer}
+                </span>
+                <span class="font-mono text-xs text-forest dark:text-forest-darkText">↗</span>
+              </div>
+              <span class="text-ink dark:text-stone-200 font-medium leading-snug group-hover:text-forest dark:group-hover:text-forest-darkText transition-colors">
+                {cert.title}
+              </span>
+            </a>
+          ) : (
+            <div class="flex flex-col justify-between h-full p-3.5 rounded border border-paper-border dark:border-charcoal-border bg-paper dark:bg-charcoal">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-ink-faint dark:text-stone-400">
+                  {cert.issuer}
+                </span>
+              </div>
+              <span class="text-ink dark:text-stone-200 font-medium leading-snug">
+                {cert.title}
+              </span>
+            </div>
+          )
+        )}
       </div>
     </div>
   </section>
