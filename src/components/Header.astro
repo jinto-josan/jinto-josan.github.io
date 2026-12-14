@@ -3,7 +3,7 @@ import { SITE } from "../data/site";
 ---
 
 <header class="sticky top-0 z-40 border-b border-paper-border/80 dark:border-charcoal-border/80 bg-paper/90 dark:bg-charcoal/90 backdrop-blur-md">
-  <div class="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 2xl:px-16 h-16 flex items-center justify-between gap-4">
+  <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 h-16 flex items-center justify-between gap-4">
     <a href="/" class="flex items-baseline gap-2.5 group">
       <span class="font-semibold tracking-tight text-base sm:text-lg text-ink dark:text-stone-100">
         {SITE.name}
@@ -31,7 +31,7 @@ import { SITE } from "../data/site";
         id="theme-toggle"
         type="button"
         aria-label="Toggle color theme"
-        class="h-11 w-11 inline-flex items-center justify-center rounded border border-paper-border dark:border-charcoal-border text-ink-muted dark:text-stone-400 hover:text-ink dark:hover:text-white transition-colors"
+        class="h-10 w-10 inline-flex items-center justify-center rounded border border-paper-border dark:border-charcoal-border text-ink-muted dark:text-stone-400 hover:text-ink dark:hover:text-white transition-colors"
       >
         <span class="dark:hidden font-mono text-xs">DRK</span>
         <span class="hidden dark:inline font-mono text-xs">LGT</span>
@@ -42,7 +42,7 @@ import { SITE } from "../data/site";
         type="button"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
-        class="md:hidden h-11 px-3 inline-flex items-center justify-center rounded border border-paper-border dark:border-charcoal-border font-mono text-xs text-ink dark:text-stone-200"
+        class="md:hidden h-10 px-3 inline-flex items-center justify-center rounded border border-paper-border dark:border-charcoal-border font-mono text-xs text-ink dark:text-stone-200"
       >
         MENU
       </button>
@@ -54,13 +54,13 @@ import { SITE } from "../data/site";
     id="mobile-drawer"
     class="hidden md:hidden border-t border-paper-border dark:border-charcoal-border bg-paper dark:bg-charcoal px-5 py-4 space-y-3 text-sm"
   >
-    <a href="/#services" class="mobile-link min-h-[44px] flex items-center py-2 text-ink dark:text-stone-200">Services & Capabilities</a>
-    <a href="/#projects" class="mobile-link min-h-[44px] flex items-center py-2 text-ink dark:text-stone-200">Systems & Open Source (@jmjlabs)</a>
-    <a href="/#robotics" class="mobile-link min-h-[44px] flex items-center py-2 text-ink dark:text-stone-200">Robotics Workbench</a>
-    <a href="/#notes" class="mobile-link min-h-[44px] flex items-center py-2 text-ink dark:text-stone-200">Field Notes & LinkedIn</a>
+    <a href="/#services" class="mobile-link block py-2 text-ink dark:text-stone-200">Services & Capabilities</a>
+    <a href="/#projects" class="mobile-link block py-2 text-ink dark:text-stone-200">Systems & Open Source (@jmjlabs)</a>
+    <a href="/#robotics" class="mobile-link block py-2 text-ink dark:text-stone-200">Robotics Workbench</a>
+    <a href="/#notes" class="mobile-link block py-2 text-ink dark:text-stone-200">Field Notes & LinkedIn</a>
     <a
       href="/#contact"
-      class="mobile-link min-h-[44px] flex items-center justify-center py-2.5 text-center rounded bg-forest text-white dark:bg-forest-darkText dark:text-charcoal font-medium"
+      class="mobile-link block py-2.5 text-center rounded bg-forest text-white dark:bg-forest-darkText dark:text-charcoal font-medium"
     >
       Discuss a Contract / Project
     </a>

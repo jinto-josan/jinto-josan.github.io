@@ -106,7 +106,7 @@ const languages = ["All", ...Array.from(new Set(repos.map((r) => r.language).fil
               type="button"
               data-domain={domain}
               class:list={[
-                "domain-chip shrink-0 h-11 sm:h-9 px-3.5 rounded border font-mono text-xs transition-colors",
+                "domain-chip shrink-0 h-9 px-3.5 rounded border font-mono text-xs transition-colors",
                 idx === 0
                   ? "bg-forest text-white border-forest dark:bg-forest-darkText dark:text-charcoal dark:border-forest-darkText"
                   : "border-paper-border dark:border-charcoal-border bg-paper-subtle/50 dark:bg-charcoal-subtle text-ink-muted dark:text-stone-300 hover:border-forest",
@@ -118,7 +118,7 @@ const languages = ["All", ...Array.from(new Set(repos.map((r) => r.language).fil
         </div>
 
         <!-- Repository Cards Grid -->
-        <div id="repo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
+        <div id="repo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {repos.map((repo) => (
             <article
               class="repo-card flex flex-col justify-between p-5 rounded border border-paper-border dark:border-charcoal-border bg-white/70 dark:bg-charcoal-subtle/90 hover:border-forest dark:hover:border-forest-darkText transition-colors"
@@ -211,8 +211,8 @@ const languages = ["All", ...Array.from(new Set(repos.map((r) => r.language).fil
       chips.forEach((c) => {
         const selected = c === chip;
         c.className = selected
-          ? "domain-chip shrink-0 h-11 sm:h-9 px-3.5 rounded border font-mono text-xs transition-colors bg-forest text-white border-forest dark:bg-forest-darkText dark:text-charcoal dark:border-forest-darkText"
-          : "domain-chip shrink-0 h-11 sm:h-9 px-3.5 rounded border font-mono text-xs transition-colors border-paper-border dark:border-charcoal-border bg-paper-subtle/50 dark:bg-charcoal-subtle text-ink-muted dark:text-stone-300 hover:border-forest";
+          ? "domain-chip shrink-0 h-9 px-3.5 rounded border font-mono text-xs transition-colors bg-forest text-white border-forest dark:bg-forest-darkText dark:text-charcoal dark:border-forest-darkText"
+          : "domain-chip shrink-0 h-9 px-3.5 rounded border font-mono text-xs transition-colors border-paper-border dark:border-charcoal-border bg-paper-subtle/50 dark:bg-charcoal-subtle text-ink-muted dark:text-stone-300 hover:border-forest";
       });
       applyFilters();
     });
