@@ -118,7 +118,7 @@ const languages = ["All", ...Array.from(new Set(repos.map((r) => r.language).fil
         </div>
 
         <!-- Repository Cards Grid -->
-        <div id="repo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div id="repo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {repos.map((repo) => (
             <article
               class="repo-card flex flex-col justify-between p-5 rounded border border-paper-border dark:border-charcoal-border bg-white/70 dark:bg-charcoal-subtle/90 hover:border-forest dark:hover:border-forest-darkText transition-colors"

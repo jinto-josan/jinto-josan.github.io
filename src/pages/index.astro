@@ -74,16 +74,18 @@ const cleanSlug = (id: string) => id.replace(/\.md$/, "");
       </h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-10">
       {PRACTICES.map((practice) => (
-        <div class="p-6 rounded border border-paper-border dark:border-charcoal-border bg-paper-subtle/40 dark:bg-charcoal-subtle/60">
-          <span class="font-mono text-xs text-forest dark:text-forest-darkText block mb-2">
-            /{practice.code}
-          </span>
-          <h3 class="text-lg font-semibold mb-2">{practice.title}</h3>
-          <p class="text-sm text-ink-muted dark:text-stone-400 leading-relaxed mb-4">
-            {practice.summary}
-          </p>
+        <div class="flex flex-col justify-between p-6 rounded border border-paper-border dark:border-charcoal-border bg-paper-subtle/40 dark:bg-charcoal-subtle/60">
+          <div>
+            <span class="font-mono text-xs text-forest dark:text-forest-darkText block mb-2">
+              /{practice.code}
+            </span>
+            <h3 class="text-lg font-semibold mb-2">{practice.title}</h3>
+            <p class="text-sm text-ink-muted dark:text-stone-400 leading-relaxed mb-4">
+              {practice.summary}
+            </p>
+          </div>
           <div class="flex flex-wrap gap-1.5">
             {practice.stack.map((tech) => (
               <span class="font-mono text-[11px] px-2 py-0.5 rounded border border-paper-border dark:border-charcoal-border bg-paper dark:bg-charcoal text-ink-muted dark:text-stone-300">
@@ -100,7 +102,7 @@ const cleanSlug = (id: string) => id.replace(/\.md$/, "");
       <p class="font-mono text-xs uppercase tracking-wider text-ink-faint dark:text-stone-400 mb-3">
         Verified Architecture, Data & Cloud Credentials
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-2.5 gap-x-6 text-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-y-2.5 gap-x-6 text-sm">
         {CREDENTIALS.map((cert) => (
           <div class="flex items-baseline justify-between sm:justify-start gap-2">
             <span class="text-ink dark:text-stone-200 font-medium">{cert.title}</span>
