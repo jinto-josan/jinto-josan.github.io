@@ -1,27 +1,21 @@
-# NgProfile
+# jinto-josan.github.io
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.1.
+Personal Solution Architecture & Systems Engineering storefront built with **Astro 5** and **Tailwind CSS**.
 
-## Development server
+## Features
+- **Build-Time `@jmjlabs` Sync:** Automatically fetches all public repositories from `github.com/jmjlabs` (including live GitHub Pages demo links and `robo-*` hardware repositories) without exposing private repositories.
+- **Editorial Paper / Charcoal Theme:** Subtle forest-emerald accents, dark/light toggle, and mobile-swipeable domain filters.
+- **Field Notes & RSS:** Markdown-based architecture notes (`src/content/notes/`) with direct LinkedIn discussion links and `/rss.xml` feed.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Local Development
 
-## Code scaffolding
+```bash
+npm install
+npm run dev
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Production Build & GitHub Pages Deployment
 
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Push this repository to `github.com/jinto-josan/jinto-josan.github.io` (`main` branch).
+2. In GitHub **Settings -> Pages -> Build and deployment**, set **Source** to **GitHub Actions**.
+3. `.github/workflows/deploy.yml` runs automatically on push and every 6 hours to sync new public `@jmjlabs` repositories.

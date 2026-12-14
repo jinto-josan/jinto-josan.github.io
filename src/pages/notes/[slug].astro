@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("notes");
+  return notes.map((note) => ({
+    params: { slug: note.id.replace(/\.md$/, "") },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<BaseLayout title={`${note.data.title} — Jinto Josan`} description={note.data.summary}>
+  <article class="py-12 sm:py-16 max-w-2xl">
+    <a
+      href="/#notes"
+      class="inline-block font-mono text-xs text-ink-muted dark:text-stone-400 hover:text-forest dark:hover:text-forest-darkText mb-6"
+    >
+      ← Back to Index
+    </a>
+
+    <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-faint dark:text-stone-400 mb-3">
+      <time datetime={note.data.date.toISOString()}>
+        {note.data.date.toISOString().slice(0, 10)}
+      </time>
+      {note.data.tags.map((tag: string) => (
+        <span>· {tag}</span>
+      ))}
+    </div>
+
+    <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight leading-tight mb-8">
+      {note.data.title}
+    </h1>
+
+    <div class="space-y-5 text-base leading-relaxed text-ink dark:text-stone-200 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:pt-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2 [&_code]:font-mono [&_code]:text-sm">
+      <Content />
+    </div>
+
+    {note.data.linkedinUrl && (
+      <div class="mt-10 pt-6 border-t border-paper-border dark:border-charcoal-border flex items-center justify-between gap-4">
+        <span class="text-sm text-ink-muted dark:text-stone-400">
+          Originally shared as a field note.
+        </span>
+        <a
+          href={note.data.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs text-forest dark:text-forest-darkText hover:underline"
+        >
+          Read & Discuss on LinkedIn ↗
+        </a>
+      </div>
+    )}
+  </article>
+</BaseLayout>

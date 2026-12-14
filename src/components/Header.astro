@@ -1,0 +1,92 @@
+---
+import { SITE } from "../data/site";
+---
+
+<header class="sticky top-0 z-40 border-b border-paper-border/80 dark:border-charcoal-border/80 bg-paper/90 dark:bg-charcoal/90 backdrop-blur-md">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <a href="/" class="flex items-baseline gap-2.5 group">
+      <span class="font-semibold tracking-tight text-base sm:text-lg text-ink dark:text-stone-100">
+        {SITE.name}
+      </span>
+      <span class="hidden sm:inline-block font-mono text-xs text-forest dark:text-forest-darkText">
+        / jmjlabs
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-6 text-sm text-ink-muted dark:text-stone-400">
+      <a href="/#services" class="hover:text-ink dark:hover:text-white transition-colors">Services</a>
+      <a href="/#projects" class="hover:text-ink dark:hover:text-white transition-colors">Projects</a>
+      <a href="/#robotics" class="hover:text-ink dark:hover:text-white transition-colors">Robotics</a>
+      <a href="/#notes" class="hover:text-ink dark:hover:text-white transition-colors">Notes</a>
+      <a
+        href="/#contact"
+        class="px-3.5 py-1.5 rounded border border-forest text-forest dark:border-forest-darkText dark:text-forest-darkText font-medium hover:bg-forest hover:text-white dark:hover:bg-forest-darkText dark:hover:text-charcoal transition-colors"
+      >
+        Work With Me
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle color theme"
+        class="h-10 w-10 inline-flex items-center justify-center rounded border border-paper-border dark:border-charcoal-border text-ink-muted dark:text-stone-400 hover:text-ink dark:hover:text-white transition-colors"
+      >
+        <span class="dark:hidden font-mono text-xs">DRK</span>
+        <span class="hidden dark:inline font-mono text-xs">LGT</span>
+      </button>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        class="md:hidden h-10 px-3 inline-flex items-center justify-center rounded border border-paper-border dark:border-charcoal-border font-mono text-xs text-ink dark:text-stone-200"
+      >
+        MENU
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-drawer"
+    class="hidden md:hidden border-t border-paper-border dark:border-charcoal-border bg-paper dark:bg-charcoal px-5 py-4 space-y-3 text-sm"
+  >
+    <a href="/#services" class="mobile-link block py-2 text-ink dark:text-stone-200">Services & Capabilities</a>
+    <a href="/#projects" class="mobile-link block py-2 text-ink dark:text-stone-200">Systems & Open Source (@jmjlabs)</a>
+    <a href="/#robotics" class="mobile-link block py-2 text-ink dark:text-stone-200">Robotics Workbench</a>
+    <a href="/#notes" class="mobile-link block py-2 text-ink dark:text-stone-200">Field Notes & LinkedIn</a>
+    <a
+      href="/#contact"
+      class="mobile-link block py-2.5 text-center rounded bg-forest text-white dark:bg-forest-darkText dark:text-charcoal font-medium"
+    >
+      Discuss a Contract / Project
+    </a>
+  </div>
+</header>
+
+<script>
+  const themeBtn = document.getElementById("theme-toggle");
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const drawer = document.getElementById("mobile-drawer");
+
+  themeBtn?.addEventListener("click", () => {
+    const isDark = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  });
+
+  menuBtn?.addEventListener("click", () => {
+    const expanded = menuBtn.getAttribute("aria-expanded") === "true";
+    menuBtn.setAttribute("aria-expanded", String(!expanded));
+    drawer?.classList.toggle("hidden");
+  });
+
+  document.querySelectorAll(".mobile-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      drawer?.classList.add("hidden");
+      menuBtn?.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>

@@ -1,0 +1,223 @@
+---
+import reposJson from "../data/jmjlabs-repos.json";
+import { SITE } from "../data/site";
+
+interface RepoItem {
+  name: string;
+  description: string;
+  htmlUrl: string;
+  demoUrl: string | null;
+  language: string;
+  topics: string[];
+  stars: number;
+  domain: string;
+  updatedAt: string;
+}
+
+const repos = reposJson as RepoItem[];
+
+const DOMAINS = [
+  "All",
+  "Core & Open Source",
+  "CLI & Shell",
+  "Parsers & Compilers",
+  "Networking & Protocols",
+  "Storage & Infrastructure",
+  "Web & Applications",
+  "Games & Graphics",
+  "Security",
+  "AI & Agents",
+  "Robotics & Hardware",
+];
+
+const languages = ["All", ...Array.from(new Set(repos.map((r) => r.language).filter(Boolean)))];
+---
+
+<section id="projects" class="py-14 border-t border-paper-border dark:border-charcoal-border">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-wider text-forest dark:text-forest-darkText mb-1.5">
+        Proof of Work · @jmjlabs
+      </p>
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">
+        Systems, Applications & Open Source
+      </h2>
+    </div>
+    <a
+      href={SITE.githubOrg}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-mono text-xs text-ink-muted dark:text-stone-400 hover:text-forest dark:hover:text-forest-darkText underline underline-offset-4"
+    >
+      github.com/jmjlabs ({repos.length} public) ↗
+    </a>
+  </div>
+
+  <p class="text-sm sm:text-base text-ink-muted dark:text-stone-400 max-w-3xl mb-6">
+    Standalone implementations of protocols, storage engines, parsers, command-line tools, web applications, AI agents, and hardware controllers—synced automatically from public repositories in <span class="font-mono text-xs">@jmjlabs</span>. Interactive browser builds launch directly via live demos.
+  </p>
+
+  {
+    repos.length === 0 ? (
+      <div class="p-6 sm:p-8 rounded border border-paper-border dark:border-charcoal-border bg-paper-subtle/60 dark:bg-charcoal-subtle">
+        <p class="font-mono text-xs text-forest dark:text-forest-darkText mb-2">
+          REPOSITORY INDEX INITIALIZED
+        </p>
+        <p class="text-sm text-ink-muted dark:text-stone-300 mb-4">
+          Public builds pushed to <code class="font-mono">github.com/jmjlabs</code> appear here automatically on every deployment—categorized across CLI, Parsers, Networking, Storage, Web, AI Agents, and Robotics.
+        </p>
+        <a
+          href={SITE.githubOrg}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center font-mono text-xs text-forest dark:text-forest-darkText hover:underline"
+        >
+          Visit @jmjlabs on GitHub ↗
+        </a>
+      </div>
+    ) : (
+      <div>
+        <!-- Search + Language Row -->
+        <div class="flex flex-col sm:flex-row gap-3 mb-4">
+          <input
+            id="repo-search"
+            type="search"
+            placeholder="Filter by name, protocol, or topic (e.g. redis, mcp, dns, robo)..."
+            class="flex-1 h-11 px-3.5 rounded border border-paper-border dark:border-charcoal-border bg-white dark:bg-charcoal-subtle text-sm placeholder:text-ink-faint focus:outline-none focus:border-forest dark:focus:border-forest-darkText"
+          />
+          <select
+            id="repo-lang"
+            aria-label="Filter by programming language"
+            class="h-11 px-3.5 rounded border border-paper-border dark:border-charcoal-border bg-white dark:bg-charcoal-subtle font-mono text-xs"
+          >
+            {languages.map((lang) => (
+              <option value={lang}>{lang === "All" ? "All Runtimes" : lang}</option>
+            ))}
+          </select>
+        </div>
+
+        <!-- Mobile-Swipeable Domain Chips -->
+        <div
+          id="domain-chips"
+          class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6 -mx-5 px-5 sm:mx-0 sm:px-0"
+        >
+          {DOMAINS.map((domain, idx) => (
+            <button
+              type="button"
+              data-domain={domain}
+              class:list={[
+                "domain-chip shrink-0 h-9 px-3.5 rounded border font-mono text-xs transition-colors",
+                idx === 0
+                  ? "bg-forest text-white border-forest dark:bg-forest-darkText dark:text-charcoal dark:border-forest-darkText"
+                  : "border-paper-border dark:border-charcoal-border bg-paper-subtle/50 dark:bg-charcoal-subtle text-ink-muted dark:text-stone-300 hover:border-forest",
+              ]}
+            >
+              {domain}
+            </button>
+          ))}
+        </div>
+
+        <!-- Repository Cards Grid -->
+        <div id="repo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {repos.map((repo) => (
+            <article
+              class="repo-card flex flex-col justify-between p-5 rounded border border-paper-border dark:border-charcoal-border bg-white/70 dark:bg-charcoal-subtle/90 hover:border-forest dark:hover:border-forest-darkText transition-colors"
+              data-domain={repo.domain}
+              data-lang={repo.language}
+              data-search={`${repo.name} ${repo.description} ${(repo.topics || []).join(" ")}`.toLowerCase()}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-mono text-[11px] text-forest dark:text-forest-darkText">
+                    {repo.domain}
+                  </span>
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-paper-subtle dark:bg-charcoal border border-paper-border dark:border-charcoal-border text-ink-muted dark:text-stone-300">
+                    {repo.language}
+                  </span>
+                </div>
+
+                <h3 class="font-mono text-base font-medium text-ink dark:text-stone-100 mb-1.5">
+                  {repo.name}
+                </h3>
+
+                <p class="text-sm text-ink-muted dark:text-stone-400 line-clamp-3 mb-4">
+                  {repo.description}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-paper-border/70 dark:border-charcoal-border flex items-center justify-between gap-3 font-mono text-xs">
+                <a
+                  href={repo.htmlUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-ink dark:text-stone-200 hover:text-forest dark:hover:text-forest-darkText"
+                >
+                  Source ↗
+                </a>
+
+                {repo.demoUrl && (
+                  <a
+                    href={repo.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-2.5 py-1 rounded bg-forest-light text-forest dark:bg-forest-darkBg dark:text-forest-darkText font-medium hover:opacity-90"
+                  >
+                    Live Demo ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p id="repo-empty" class="hidden py-8 text-center font-mono text-xs text-ink-muted dark:text-stone-400">
+          No public repositories match that filter combination yet.
+        </p>
+      </div>
+    )
+  }
+</section>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>(".domain-chip");
+  const cards = document.querySelectorAll<HTMLElement>(".repo-card");
+  const searchInput = document.getElementById("repo-search") as HTMLInputElement | null;
+  const langSelect = document.getElementById("repo-lang") as HTMLSelectElement | null;
+  const emptyMsg = document.getElementById("repo-empty");
+
+  let activeDomain = "All";
+
+  function applyFilters() {
+    const query = (searchInput?.value || "").trim().toLowerCase();
+    const lang = langSelect?.value || "All";
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const matchDomain = activeDomain === "All" || card.dataset.domain === activeDomain;
+      const matchLang = lang === "All" || card.dataset.lang === lang;
+      const matchQuery = !query || (card.dataset.search || "").includes(query);
+
+      const show = matchDomain && matchLang && matchQuery;
+      card.classList.toggle("hidden", !show);
+      if (show) visible += 1;
+    });
+
+    emptyMsg?.classList.toggle("hidden", visible > 0);
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      activeDomain = chip.dataset.domain || "All";
+      chips.forEach((c) => {
+        const selected = c === chip;
+        c.className = selected
+          ? "domain-chip shrink-0 h-9 px-3.5 rounded border font-mono text-xs transition-colors bg-forest text-white border-forest dark:bg-forest-darkText dark:text-charcoal dark:border-forest-darkText"
+          : "domain-chip shrink-0 h-9 px-3.5 rounded border font-mono text-xs transition-colors border-paper-border dark:border-charcoal-border bg-paper-subtle/50 dark:bg-charcoal-subtle text-ink-muted dark:text-stone-300 hover:border-forest";
+      });
+      applyFilters();
+    });
+  });
+
+  searchInput?.addEventListener("input", applyFilters);
+  langSelect?.addEventListener("change", applyFilters);
+</script>

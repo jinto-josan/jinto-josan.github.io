@@ -1,0 +1,40 @@
+---
+import { SITE } from "../data/site";
+---
+
+<footer id="contact" class="border-t border-paper-border dark:border-charcoal-border bg-paper-subtle/50 dark:bg-charcoal-subtle mt-12">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 py-14">
+    <div class="max-w-2xl">
+      <p class="font-mono text-xs uppercase tracking-wider text-forest dark:text-forest-darkText mb-2">
+        Consulting & Architecture Contracts
+      </p>
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-3">
+        Have a system to untangle or build from scratch?
+      </h2>
+      <p class="text-sm sm:text-base text-ink-muted dark:text-stone-400 mb-6">
+        Available for architecture reviews, cloud/backend modernization contracts, agentic AI builds, and technical advisory. Send a short note outlining your stack and timeline.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 mb-10">
+        <a
+          href={SITE.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="h-11 px-5 inline-flex items-center justify-center rounded bg-forest text-white dark:bg-forest-darkText dark:text-charcoal font-medium text-sm hover:bg-forest-hover transition-colors"
+        >
+          Message on LinkedIn ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-paper-border dark:border-charcoal-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs text-ink-faint dark:text-stone-500">
+      <span>© {new Date().getFullYear()} {SITE.name} · {SITE.location}</span>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href={SITE.githubOrg} target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-stone-300">@jmjlabs</a>
+        <a href={SITE.githubPersonal} target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-stone-300">GitHub</a>
+        <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-ink dark:hover:text-stone-300">LinkedIn</a>
+        <a href="/rss.xml" class="hover:text-ink dark:hover:text-stone-300">RSS</a>
+      </div>
+    </div>
+  </div>
+</footer>
