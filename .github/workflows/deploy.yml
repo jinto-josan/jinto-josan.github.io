@@ -2,7 +2,7 @@ name: Build and Deploy Site
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
